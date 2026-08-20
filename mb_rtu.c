@@ -1308,7 +1308,7 @@ static int search_for_frame(u8 *frame_data,
   function_code = frame_data[L2_FRAME_FUNCTION_OFS];
 
   /* check for exception frame... */
-  if ((function_code && 0x80) == 0x80) {
+  if ((function_code & 0x80) == 0x80) {
     if (frame_data_length >= EXCEPTION_FRAME_LENGTH + RTU_FRAME_CRC_LENGTH) {
       /* let's check CRC for valid frame. */
       if (   crc_calc(frame_data, EXCEPTION_FRAME_LENGTH)
