@@ -218,23 +218,23 @@ static int termios_init(struct termios *tios,
    *                            closes the device (hang up).
    *              CRTSCTS       flow control (Request/Clear To Send).
    */
-       if (data_bits == 5) tios->c_cflag |= CS5;
+  if (data_bits == 5) tios->c_cflag |= CS5;
   else if (data_bits == 6) tios->c_cflag |= CS6;
   else if (data_bits == 7) tios->c_cflag |= CS7;
   else if (data_bits == 8) tios->c_cflag |= CS8;
   else return -1;
 
-       if (stop_bits == 1) tios->c_cflag &=~ CSTOPB;
+  if (stop_bits == 1) tios->c_cflag &=~ CSTOPB;
   else if (stop_bits == 2) tios->c_cflag |= CSTOPB;
   else return -1;
 
-         if(parity == 0) { /* none */
+  if (parity == 0) { /* none */
     tios->c_cflag &=~ PARENB;
     tios->c_cflag &=~ PARODD;
-  } else if(parity == 2)  { /* even */
+  } else if (parity == 2)  { /* even */
     tios->c_cflag |=  PARENB;
     tios->c_cflag &=~ PARODD;
-  } else if(parity == 1)  { /* odd */
+  } else if (parity == 1)  { /* odd */
     tios->c_cflag |=  PARENB;
     tios->c_cflag |=  PARODD;
   } else return -1;
