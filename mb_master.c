@@ -617,11 +617,12 @@ static int read_registers_u32(u8  function,
      * (and has already been verified above 'if (response_packet[2] != 2*count)')
      * this will be either 2, or none at all!
      */
-    if (i + 1 < byte_count)
+    if (i + 1 < byte_count) {
       *(((u8 *)(dest + dest_pos))+ 0) = 0;
       *(((u8 *)(dest + dest_pos))+ 1) = 0;
       *(((u8 *)(dest + dest_pos))+ 2) = *(response_packet+i+0);
       *(((u8 *)(dest + dest_pos))+ 3) = *(response_packet+i+1);
+    }
   } else {
    /* little endian host... */
     /* handle groups of 4 bytes... */
@@ -636,11 +637,12 @@ static int read_registers_u32(u8  function,
      * (and has already been verified above 'if (response_packet[2] != 2*count)')
      * this will be either 2, or none at all!
      */
-    if (i + 1 < byte_count)
+    if (i + 1 < byte_count) {
       *(((u8 *)(dest + dest_pos))+ 0) = *(response_packet+i+1);
       *(((u8 *)(dest + dest_pos))+ 1) = *(response_packet+i+0);
       *(((u8 *)(dest + dest_pos))+ 2) = 0;
       *(((u8 *)(dest + dest_pos))+ 3) = 0;
+    }
   }
   
   return response_length;
